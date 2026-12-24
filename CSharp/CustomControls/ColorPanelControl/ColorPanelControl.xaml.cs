@@ -4,9 +4,9 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
-using System.Windows.Media.Imaging;
 
 using Vintasoft.Imaging.Wpf;
+using Vintasoft.Primitives;
 
 
 namespace WpfCommonCode.CustomControls
@@ -398,7 +398,7 @@ namespace WpfCommonCode.CustomControls
 
             if (ShowColorName)
             {
-                System.Drawing.Color color = WpfObjectConverter.CreateDrawingColor(Color);
+                VintasoftColor color = VintasoftWpfConverter.Convert(Color);
 
                 Color foreColor;
                 if (color.IsEmpty)
@@ -413,12 +413,11 @@ namespace WpfCommonCode.CustomControls
                 }
                 else
                 {
-                    foreColor = new Color();
-
-                    foreColor.A = 255;
-                    foreColor.R = (byte)(0xFF ^ color.R);
-                    foreColor.G = (byte)(0xFF ^ color.G);
-                    foreColor.B = (byte)(0xFF ^ color.B);
+                    foreColor = Color.FromArgb(
+                        255,
+                        (byte)(0xFF ^ color.R),
+                        (byte)(0xFF ^ color.G),
+                        (byte)(0xFF ^ color.B));
                 }
 
                 string colorName;
@@ -427,16 +426,29 @@ namespace WpfCommonCode.CustomControls
                 {
                     colorName = "Default";
                 }
-                else if (color.IsNamedColor)
-                {
-                    colorName = color.Name;
-                }
                 else
                 {
-                    colorName = String.Format("#{0}{1}{2}",
-                            color.R.ToString("X2"),
-                            color.G.ToString("X2"),
-                            color.B.ToString("X2"));
+                    if (color.A == 255)
+                    {
+                        colorName = color.ToHtmlHex();
+
+                        if (colorName.StartsWith("#") && colorName.Length == 4)
+                        {
+                            colorName = string.Concat(
+                                colorName[0],
+                                colorName[1], colorName[1],
+                                colorName[2], colorName[2],
+                                colorName[3], colorName[3]);
+                        }
+                    }
+                    else
+                    {
+                        colorName = String.Format("#{0}{1}{2}{3}",
+                                color.A.ToString("X2"),
+                                color.R.ToString("X2"),
+                                color.G.ToString("X2"),
+                                color.B.ToString("X2"));
+                    }
                 }
 
                 colorPanel.Foreground = new SolidColorBrush(foreColor);

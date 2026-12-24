@@ -234,7 +234,6 @@ namespace WpfCommonCode.Imaging.Codecs
         /// The SVG file extensions.
         /// </summary>
         const string SVG_FILE_EXTENSIONS = "*.svg";
-
         /// <summary>
         /// The file filter for SVG files.
         /// </summary>
@@ -244,7 +243,6 @@ namespace WpfCommonCode.Imaging.Codecs
         /// The RTF file extensions.
         /// </summary>
         const string RTF_FILE_EXTENSIONS = "*.rtf";
-
         /// <summary>
         /// The file filter for RTF files.
         /// </summary>
@@ -254,7 +252,6 @@ namespace WpfCommonCode.Imaging.Codecs
         /// The HTML file extensions.
         /// </summary>
         const string HTML_FILE_EXTENSIONS = "*.html;*.htm";
-
         /// <summary>
         /// The file filter for HTML files.
         /// </summary>
@@ -264,21 +261,28 @@ namespace WpfCommonCode.Imaging.Codecs
         /// The ODT file extensions.
         /// </summary>
         const string ODT_FILE_EXTENSIONS = "*.odt";
-
         /// <summary>
         /// The file filter for ODT files.
         /// </summary>
         const string ODT_FILE_DIALOG_FILTER = "ODT Files|" + ODT_FILE_EXTENSIONS;
 
         /// <summary>
-        /// The ODT file extensions.
+        /// The ODS file extensions.
         /// </summary>
         const string ODS_FILE_EXTENSIONS = "*.ods";
-
         /// <summary>
-        /// The file filter for ODT files.
+        /// The file filter for ODS files.
         /// </summary>
         const string ODS_FILE_DIALOG_FILTER = "ODS Files|" + ODS_FILE_EXTENSIONS;
+
+        /// <summary>
+        /// The TXT file extensions.
+        /// </summary>
+        const string TXT_FILE_EXTENSIONS = "*.txt";
+        /// <summary>
+        /// The file filter for TXT files.
+        /// </summary>
+        const string TXT_FILE_DIALOG_FILTER = "TXT Files|" + TXT_FILE_EXTENSIONS;
 
         #endregion
 
@@ -521,6 +525,14 @@ namespace WpfCommonCode.Imaging.Codecs
             {
                 filter1 += "|" + HTML_FILE_DIALOG_FILTER;
                 filter2 += HTML_FILE_EXTENSIONS + ";";
+                _imageDecoderFilterDefaultIndex++;
+            }
+
+            // if TXT decoder is available
+            if (AvailableDecoders.IsDecoderAvailable("Txt"))
+            {
+                filter1 += "|" + TXT_FILE_DIALOG_FILTER;
+                filter2 += TXT_FILE_EXTENSIONS + ";";
                 _imageDecoderFilterDefaultIndex++;
             }
 

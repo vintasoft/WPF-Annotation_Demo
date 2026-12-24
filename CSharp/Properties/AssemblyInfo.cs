@@ -53,5 +53,5 @@ using System.Windows;
 //      Build Number
 //      Revision
 //
-[assembly: AssemblyVersion("15.2.8.1")]
-[assembly: AssemblyFileVersion("15.2.8.1")]
+[assembly: AssemblyVersion("15.3.0.1")]
+[assembly: AssemblyFileVersion("15.3.0.1")]
